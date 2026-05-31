@@ -37616,52 +37616,48 @@ class rM {
 const oM = [
     {
       id: 0,
-      name: "the iqic",
-      description: "Delivered a professional freelance project for a quality inspection company, creating a comprehensive business website",
+      name: "智慧水利平台",
+      description:
+        "覆盖 PC 与移动端的智慧水利平台，支持数据管理、水利一张图可视化及 LLM 水利知识对话，实现多端协同与智能查询。",
       image: "images/projects/theiqic.jpeg",
-      tags: ["javascript", "html", "css", "freelance"],
-      liveview: "https://theiqic.com/",
-      // github: "https://github.com/satvik9373/coffee-website-.git",
-      alt: "Coffee Shop Website",
+      tags: ["vue3", "typescript", "sse", "leaflet"],
+      alt: "智慧水利平台",
     },
     {
       id: 1,
-      name: "venchers campaign",
-      description: "a block-based photo sharing system inspired by the historic Million Dollar Homepage concept",
+      name: "全域幸福河湖",
+      description:
+        "集成无人机实时监控与地理空间分析的平台，实现航线飞行、自动巡检、状态监控端到端闭环管理。",
       image: "images/projects/krushigram.png",
-      tags: ["react", "express", "multer", "googleAuth","Cloudinery"],
-      liveview: "https://venchers-campaign.vercel.app/",
-      alt: "venchers campaign",
+      tags: ["vue3", "typescript", "leaflet", "websocket"],
+      alt: "全域幸福河湖平台",
     },
     {
       id: 2,
-      name: "vapor ui",
-      description: "UI component library featuring 20+ reusable components, text animations, background animations, loading page elements, and interactive UI element ",
-      image: "images/projects/vaporui.jpeg",
-      tags: ["javascript", "react", "ui","framer"],
-      liveview: "https://vapor-ui.vercel.app/",
-      // github: "https://github.com/satvik9373/yoga-class.git",
-      alt: "Fitness Institute",
+      name: "水利巡查助手",
+      description:
+        "水利一线巡查轻量化小程序，支持离线采数、轨迹上传、异常工单及法规速查，打通现场与后台数据闭环。",
+      image: "images/projects/studybuddy.jpeg",
+      tags: ["uniapp", "vue3", "typescript"],
+      alt: "水利巡查助手小程序",
     },
     {
       id: 3,
-      name: "Quick Labs",
-      description: "Quick labs is an LMS developed for teaching assistants at my university to provide lab solutions, manage materials, and support students.",
-      image: "images/projects/studybuddy.jpeg",
-      tags: ["javascript", "react", "mongodb", ""],
-      liveview: "http://quicklabs.fun/",
-      // github: "https://github.com/satvik9373/Think-Beyond-Marketing",
-      alt: "Digital Marketing Agency",
+      name: "县域智慧停车",
+      description:
+        "面向县级城管局的静态交通管理平台，通过视频引导与实时数据可视化，实现停车位精细化管控与反向寻车。",
+      image: "images/projects/vaporui.jpeg",
+      tags: ["vue3", "typescript", "echarts"],
+      alt: "县域智慧停车系统",
     },
     {
       id: 4,
-      name: "Open Talk",
-      description: "Open Talk is a platform where people can share their achievements and hacks, allowing others to like or dislike them without needing an account.",
+      name: "RAG 智能文档问答",
+      description:
+        "基于 RAG 架构的本地知识库精准问答系统，SSE 流式输出与引用溯源交互，有效解决大模型幻觉问题。",
       image: "images/projects/opentalk.jpeg",
-      tags: ["react", "mongodb", "express"],
-      liveview: "https://opentalk1.netlify.app/",
-      // github: "https://github.com/satvik9373/lms-websitee",
-      alt: "Affiliate Marketing and earning Website",
+      tags: ["vue3", "typescript", "sse", "rag"],
+      alt: "RAG 智能文档问答系统",
     },
   ],
   aM = {
@@ -37670,19 +37666,27 @@ const oM = [
     javascript:
       '<div class="work-item-tag" style="background: #FFB800;">JavaScript</div>',
     react:
-      '<div class="work-item-tag" style="background: #21BAEB;">React js</div>',
+      '<div class="work-item-tag" style="background: #21BAEB;">React</div>',
+    vue3:
+      '<div class="work-item-tag" style="background: #42b883;">Vue3</div>',
+    typescript:
+      '<div class="work-item-tag" style="background: #3178c6; color: white;">TypeScript</div>',
+    leaflet:
+      '<div class="work-item-tag" style="background: #4db33d; color: white;">Leaflet</div>',
+    websocket:
+      '<div class="work-item-tag" style="background: #333; color: white;">WebSocket</div>',
+    sse:
+      '<div class="work-item-tag" style="background: #ff6b6b; color: white;">SSE</div>',
+    uniapp:
+      '<div class="work-item-tag" style="background: #2b9939; color: white;">UniApp</div>',
+    echarts:
+      '<div class="work-item-tag" style="background: #aa3449; color: white;">ECharts</div>',
+    rag:
+      '<div class="work-item-tag" style="background: #8b5cf6; color: white;">RAG</div>',
     mongodb:'<div class="work-item-tag" style="background: #4fe461;">MongoDB</div>',
-    googleAuth:'<div class="work-item-tag" style="background: #4fe461;">Google Auth</div>',
     express:
       '<div class="work-item-tag" style="background: #333;">Express</div>',
-    multer:
-      '<div class="work-item-tag" style="background:rgb(187, 93, 93);">Multer</div>',
-      Cloudinery: '<div class="work-item-tag" style="background:rgb(73, 143, 248);">Cloudinery</div>',
-      freelance: '<div class="work-item-tag" style="background:rgb(73, 143, 248);">Freelancs</div>',
-    ui: '<div class="work-item-tag" style="background: #CA49F8;">UI Design</div>',
-    tailwind: '<div class="work-item-tag" style="background:rgb(234, 248, 73);">Tailwind</div>',
-    game: '<div class="work-item-tag" style="background: #e86ef0;">Game</div>',
-    framer: '<div class="work-item-tag" style="background: #e86ef0;">Framer</div>',
+    ui: '<div class="work-item-tag" style="background: #CA49F8;">UI 设计</div>',
   };
 class lM {
   constructor() {
@@ -37730,7 +37734,7 @@ class lM {
                   (n) =>
                     `<img src="${n.src}" alt="${n.alt}" height="64" width="64"/>`
                 )}
-                <span>Website Of<br>The Day</span>
+                <span>今日<br>推荐网站</span>
             </div>
         `),
       t
@@ -37767,7 +37771,7 @@ class lM {
   //           </div>`)
   //       : (t = `
   //               <div id="work-item-gray-button-${e.id}" class="work-item-gray-button center" style="width: 100%; background: #a7adb8; cursor: unset;">
-  //                   Work in progress
+  //                   开发中
   //               </div>
   //           `),
   //     t
@@ -37779,7 +37783,7 @@ class lM {
         // Render only the "Live View" button if a live view link is present
         t = `
             <div id="work-item-orange-button-${e.id}" class="work-item-orange-button small-button center orange-hover" style="width: 100%; margin: 0;">
-                Live View
+                在线预览
             </div>
         `;
     } else if (e.twitter) {
@@ -37789,14 +37793,14 @@ class lM {
                 <svg fill="#ffffff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30" width="24px" height="24px" style="margin-right: 5px">    
                     <path d="M28,6.937c-0.957,0.425-1.985,0.711-3.064,0.84c1.102-0.66,1.947-1.705,2.345-2.951c-1.03,0.611-2.172,1.055-3.388,1.295 c-0.973-1.037-2.359-1.685-3.893-1.685c-2.946,0-5.334,2.389-5.334,5.334c0,0.418,0.048,0.826,0.138,1.215 c-4.433-0.222-8.363-2.346-10.995-5.574C3.351,6.199,3.088,7.115,3.088,8.094c0,1.85,0.941,3.483,2.372,4.439 c-0.874-0.028-1.697-0.268-2.416-0.667c0,0.023,0,0.044,0,0.067c0,2.585,1.838,4.741,4.279,5.23 c-0.447,0.122-0.919,0.187-1.406,0.187c-0.343,0-0.678-0.034-1.003-0.095c0.679,2.119,2.649,3.662,4.983,3.705 c-1.825,1.431-4.125,2.284-6.625,2.284c-0.43,0-0.855-0.025-1.273-0.075c2.361,1.513,5.164,2.396,8.177,2.396 c9.812,0,15.176-8.128,15.176-15.177c0-0.231-0.005-0.461-0.015-0.69C26.38,8.945,27.285,8.006,28,6.937z"/>
                 </svg>
-                Stay up to date
+                持续关注
             </div>
         `;
     } else {
         // Render a "Work in progress" button if no liveview or Twitter link is present
         t = `
             <div id="work-item-gray-button-${e.id}" class="work-item-gray-button center" style="width: 100%; background: #a7adb8; cursor: unset;">
-                Work in progress
+                开发中
             </div>
         `;
     }
@@ -37871,24 +37875,24 @@ class lM {
 }
 const cM = [
   {
-    name: "web development",
-    width: "90%",
+    name: "Vue3 / TypeScript",
+    width: "95%",
   },
   {
-    name: "app devlopment",
-    width: "55%",
-  },
-  {
-    name: "graphic design",
-    width: "90%",
-  },
-  {
-    name: "frontend",
+    name: "React",
     width: "80%",
   },
   {
-    name: "backend",
-    width: "75%",
+    name: "工程化与性能优化",
+    width: "90%",
+  },
+  {
+    name: "数据可视化",
+    width: "85%",
+  },
+  {
+    name: "移动端开发",
+    width: "80%",
   },
 ];
 class hM {
@@ -39318,10 +39322,10 @@ class yM {
     this.showContainer("result"),
       (this.domElements.resultMessage.innerHTML =
         t == 2
-          ? "<h4>Your message has been sent.</h4><span>I'll get back to you as soon as possible.</span>"
-          : "<h4>Oops. An error occurred.</h4><span>Please try again.</span>"),
+          ? "<h4>您的消息已发送。</h4><span>我会尽快回复您。</span>"
+          : "<h4>出错了。</h4><span>请稍后再试。</span>"),
       (this.domElements.resultButton.innerHTML =
-        t == 2 ? "Cool!" : "Try again"),
+        t == 2 ? "好的" : "重试"),
       t == 2 ? this.showSuccessIcon() : this.showErrorIcon();
   }
   addResultButtonEventListener() {
