@@ -522,75 +522,66 @@
             </div>
 
             <div id="contact-container">
-                <!--Form Container-->
-                <div id="contact-form-container" class="column contact-container">
-                    <div id="contact-name-input" class="input-container column">
-                        <div class="row">
-                            <label for="contact-name-input-field">姓名：</label>
-                            <span class="error-label hide">请输入您的姓名。</span>
+                <!--Contact Info Cards-->
+                <div id="contact-info-grid">
+                    <!--WeChat-->
+                    <div class="contact-card" data-clipboard="msn598138645">
+                        <div class="contact-card-icon">
+                            <i class="fab fa-weixin"></i>
                         </div>
-                        <input id="contact-name-input-field" tabindex="-1">
-                    </div>
-                    <div id="contact-email-input" class="input-container column">
-                        <div class="row">
-                            <label for="contact-email-input-field">邮箱：</label>
-                            <span class="error-label hide">请输入有效的邮箱地址。</span>
+                        <div class="contact-card-info">
+                            <span class="contact-card-label">微信</span>
+                            <span class="contact-card-value">msn598138645</span>
                         </div>
-                        <input id="contact-email-input-field" type="email" tabindex="-1">
+                        <div class="contact-card-copy">复制</div>
                     </div>
-                    <div id="contact-message-input" class="input-container column">
-                        <div class="row">
-                            <label for="contact-message-input-field">留言：</label>
-                            <span class="error-label hide">请输入您的留言内容。</span>
+                    <!--QQ-->
+                    <div class="contact-card" data-clipboard="598138645">
+                        <div class="contact-card-icon">
+                            <i class="fab fa-qq"></i>
                         </div>
-                        <textarea id="contact-message-input-field" tabindex="-1"></textarea>
-                    </div>
-                    <div class="row" id="contact-button-container">
-                        <!--Menu Social Link-->
-                        <div id="menu-social-container" class="row">
-                            <!-- <a tabindex="-1" target="_blank" href="https://discord.gg/P9QvEeAm"><img class="social-icon"
-                                    src="./images/discord.png" alt="discord Menu Icon" height="28" width="28"></img></a> -->
-                            <a tabindex="-1" target="_blank" href="https://blog.csdn.net/m0_46165586">
-                                <i class="fas fa-book social-icon"></i>
-                            </a>
-                            
-                            <a tabindex="-1" href="mailto:598138645@qq.com">
-                                <i class="fas fa-envelope social-icon"></i>
-                            </a>
-                            
-                            <a tabindex="-1" href="tel:18890541655">
-                                <i class="fas fa-phone social-icon"></i>
-                            </a>
-                            
-                            <!--Submit Button-->
-                            <div id="contact-submit-button" class="small-button orange-hover">
-                                提交
-                            </div>
+                        <div class="contact-card-info">
+                            <span class="contact-card-label">QQ</span>
+                            <span class="contact-card-value">598138645</span>
                         </div>
+                        <div class="contact-card-copy">复制</div>
                     </div>
+                    <!--Phone-->
+                    <a class="contact-card" href="tel:18890541655">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-card-info">
+                            <span class="contact-card-label">电话</span>
+                            <span class="contact-card-value">188 9054 1655</span>
+                        </div>
+                        <div class="contact-card-action">拨打</div>
+                    </a>
+                    <!--Email-->
+                    <a class="contact-card" href="mailto:598138645@qq.com">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-card-info">
+                            <span class="contact-card-label">邮箱</span>
+                            <span class="contact-card-value">598138645@qq.com</span>
+                        </div>
+                        <div class="contact-card-action">发送</div>
+                    </a>
+                    <!--CSDN Blog-->
+                    <a class="contact-card" href="https://blog.csdn.net/m0_46165586" target="_blank">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-blog"></i>
+                        </div>
+                        <div class="contact-card-info">
+                            <span class="contact-card-label">技术博客</span>
+                            <span class="contact-card-value">CSDN 主页</span>
+                        </div>
+                        <div class="contact-card-action">访问</div>
+                    </a>
                 </div>
-
-                <!--Loading Container-->
-                <div id="contact-loading-container" class="center contact-container hide">
-                    <h4>发送中...</h4>
-                </div>
-
-                <!--Result Container-->
-                <div id="contact-result-container" class="contact-container column center hide">
-                    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-                        <polyline id="contact-success-line" class="hide" stroke="#A1CC4D" points="10,70 40,100 115,20">
-                        </polyline>
-                        <line stroke="rgb(216, 84, 84)" class="contact-error-line" x1="5" y1="5" x2="115" y2="115">
-                        </line>
-                        <line stroke="rgb(216, 84, 84)" class="contact-error-line" x1="115" y1="5" x2="5" y2="115">
-                        </line>
-                    </svg>
-                    <div id="contact-result-message-container" class="center column">
-
-                    </div>
-                    <div class="small-button orange-hover" id="contact-result-button"></div>
-                </div>
-
+                <!--Copy Toast-->
+                <div id="contact-toast" class="contact-toast">已复制到剪贴板</div>
             </div>
         </section>
 

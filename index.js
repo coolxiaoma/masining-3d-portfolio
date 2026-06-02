@@ -39309,186 +39309,42 @@ class _M {
 class yM {
   constructor() {
     he(this, "domElements", {
-      submitButton: document.getElementById("contact-submit-button"),
-      formContainer: document.getElementById("contact-form-container"),
-      loadingContainer: document.getElementById("contact-loading-container"),
-      resultContainer: document.getElementById("contact-result-container"),
-      resultMessage: document.getElementById(
-        "contact-result-message-container"
-      ),
-      resultButton: document.getElementById("contact-result-button"),
-      errorLines: document.querySelectorAll(".contact-error-line"),
-      successLine: document.getElementById("contact-success-line"),
+      cards: document.querySelectorAll(".contact-card[data-clipboard]"),
+      toast: document.getElementById("contact-toast"),
     });
-    he(this, "fields", [
-      {
-        input: document.getElementById("contact-name-input-field"),
-        container: document.getElementById("contact-name-input"),
-      },
-      {
-        input: document.getElementById("contact-email-input-field"),
-        container: document.getElementById("contact-email-input"),
-      },
-      {
-        input: document.getElementById("contact-message-input-field"),
-        container: document.getElementById("contact-message-input"),
-      },
-    ]);
     (this.experience = new ye()),
-      (this.sections = this.experience.ui.sections),
-      (this.scroll = this.experience.ui.scroll),
       (this.sounds = this.experience.sounds),
-      this.addSubmitButtonEventListener(),
-      this.addHideErrorEventListeners(),
-      this.addResultButtonEventListener(),
-      this.initTabEvents();
+      this.initCopyEvents();
   }
-  initTabEvents() {
-    window.addEventListener("keydown", () => {
-      event.keyCode == 9 &&
-        (event.preventDefault(),
-        this.fields.forEach((e) => {
-          e.input === document.activeElement &&
-            this.focusNext(this.fields.indexOf(e));
-        }));
+  initCopyEvents() {
+    this.domElements.cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const text = card.getAttribute("data-clipboard");
+        this.copyToClipboard(text);
+        this.sounds.play("buttonClick");
+      });
     });
   }
-  focusNext(e) {
-    if (
-      this.scroll.scrollY + window.innerHeight / 3 >=
-      this.sections.sections[2].y
-    ) {
-      const t = this.fields[e + 1 == this.fields.length ? 0 : e + 1].input;
-      setTimeout(() => t.focus());
+  async copyToClipboard(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      this.showToast();
+    } catch {
+      const input = document.createElement("input");
+      input.value = text;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand("copy");
+      document.body.removeChild(input);
+      this.showToast();
     }
   }
-  addSubmitButtonEventListener() {
-    this.domElements.submitButton.addEventListener("click", () => {
-      this.sounds.play("buttonClick"),
-        this.hideAllErrors(),
-        this.checkNameInput();
-    });
-  }
-  addHideErrorEventListeners() {
-    this.fields.forEach((e) => {
-      e.container.addEventListener("focusin", () => this.hideError(e)),
-        e.input.addEventListener("input", () => this.hideError(e));
-    });
-  }
-  hideAllErrors() {
-    this.fields.forEach((e) => this.hideError(e));
-  }
-  hideError(e) {
-    document
-      .querySelectorAll(".error-label")
-      [this.fields.indexOf(e)].classList.add("hide"),
-      e.container.classList.remove("error-container");
-  }
-  showError(e) {
-    document
-      .querySelectorAll(".error-label")
-      [this.fields.indexOf(e)].classList.remove("hide"),
-      e.container.classList.add("error-container");
-  }
-  checkNameInput() {
-    const e = this.fields[0];
-    e.input.value.length >= 4 ? this.checkEmailInput() : this.showError(e);
-  }
-  checkEmailInput() {
-    const e = this.fields[1];
-    /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(e.input.value)
-      ? this.checkMessageInput()
-      : this.showError(e);
-  }
-  checkMessageInput() {
-    const e = this.fields[2];
-    e.input.value.length >= 10 ? this.sendMail() : this.showError(e);
-  }
-  async sendMail() {
-    this.showContainer("loading");
-    const e = await fetch("/api/contact", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name: this.fields[0].input.value,
-        email: this.fields[1].input.value,
-        message: this.fields[2].input.value,
-      }),
-    });
-    this.showResult(e);
-  }
-  hideAllContainers() {
-    this.domElements.formContainer.classList.add("hide"),
-      this.domElements.resultContainer.classList.add("hide"),
-      this.domElements.loadingContainer.classList.add("hide");
-  }
-  showContainer(e) {
-    this.hideAllContainers(),
-      P.fromTo(
-        this.domElements[e + "Container"],
-        {
-          opacity: 0,
-        },
-        {
-          opacity: 1,
-          duration: 0.2,
-        }
-      ),
-      this.domElements[e + "Container"].classList.remove("hide");
-  }
-  showResult(e) {
-    const t = Math.floor(e.status / 100);
-    this.showContainer("result"),
-      (this.domElements.resultMessage.innerHTML =
-        t == 2
-          ? "<h4>您的消息已发送。</h4><span>我会尽快回复您。</span>"
-          : "<h4>出错了。</h4><span>请稍后再试。</span>"),
-      (this.domElements.resultButton.innerHTML =
-        t == 2 ? "好的" : "重试"),
-      t == 2 ? this.showSuccessIcon() : this.showErrorIcon();
-  }
-  addResultButtonEventListener() {
-    this.domElements.resultButton.addEventListener("click", () => {
-      this.sounds.play("buttonClick"),
-        this.showContainer("form"),
-        this.domElements.errorLines[0].classList.contains("hide") &&
-          this.clearInputs();
-    });
-  }
-  showSuccessIcon() {
-    this.domElements.successLine.classList.remove("hide"),
-      this.domElements.errorLines.forEach((e) => e.classList.add("hide")),
-      this.fillLine(this.domElements.successLine);
-  }
-  showErrorIcon() {
-    this.domElements.successLine.classList.add("hide"),
-      this.domElements.errorLines.forEach((t) => t.classList.remove("hide"));
-    let e = 0;
-    this.domElements.errorLines.forEach((t) => {
-      this.fillLine(t, e, 0.3), (e += 0.3);
-    });
-  }
-  clearInputs() {
-    this.fields.forEach((e) => (e.input.value = ""));
-  }
-  fillLine(e, t = 0, n = 0.5) {
-    if (e.getClientRects().length != 0) {
-      const i = e.getTotalLength();
-      (e.style.strokeDasharray = i),
-        P.fromTo(
-          e.style,
-          {
-            strokeDashoffset: i,
-          },
-          {
-            strokeDashoffset: 0,
-            duration: n,
-            delay: t,
-          }
-        );
-    }
+  showToast() {
+    this.domElements.toast.classList.add("show");
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => {
+      this.domElements.toast.classList.remove("show");
+    }, 2000);
   }
 }
 class xM {
