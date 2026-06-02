@@ -37622,6 +37622,18 @@ const oM = [
       image: "images/projects/theiqic.jpeg",
       tags: ["vue3", "typescript", "sse", "leaflet"],
       alt: "智慧水利平台",
+      details: {
+        role: "前端负责人",
+        period: "2023.06 - 2024.03",
+        overview: "面向省市县三级水利部门的综合管理平台，整合水利数据资源，提供一张图可视化、数据管理、智能问答等核心能力，助力水利数字化转型。",
+        features: [
+          "水利一张图：基于 Leaflet 实现多源数据叠加，支持流域、水系、站点等要素的分层展示与交互查询",
+          "数据管理中心：覆盖水文、水质、雨情等 10+ 类数据的 CRUD 与导入导出，支持多维度筛选与报表生成",
+          "LLM 智能问答：集成大语言模型，通过 SSE 流式输出实现水利知识库的精准问答与溯源引用",
+          "多端适配：PC 端与移动端采用响应式架构，核心功能全端覆盖"
+        ],
+        techHighlights: "采用 Vue3 + TypeScript 构建，Leaflet 处理地图可视化，SSE 实现流式对话，自研组件库保障多端一致性。"
+      }
     },
     {
       id: 1,
@@ -37631,6 +37643,18 @@ const oM = [
       image: "images/projects/krushigram.png",
       tags: ["vue3", "typescript", "leaflet", "websocket"],
       alt: "全域幸福河湖平台",
+      details: {
+        role: "前端核心开发",
+        period: "2023.09 - 2024.06",
+        overview: "面向河湖管理的无人机巡检平台，集成航线规划、实时图传、AI 识别与巡检报告生成，实现河湖巡检的全流程数字化管理。",
+        features: [
+          "航线规划与管理：在地图上可视化绘制巡检航线，支持航点编辑、高度设置与航线复用",
+          "实时监控面板：通过 WebSocket 接收无人机遥测数据，实时展示飞行状态、位置与视频流",
+          "AI 智能识别：对接后端 AI 模型，自动识别河道漂浮物、违规建筑等异常并生成工单",
+          "巡检报告自动生成：基于巡检数据自动汇总生成结构化报告，支持导出与归档"
+        ],
+        techHighlights: "Vue3 + TypeScript 为基座，Leaflet 处理地理空间数据，WebSocket 实现无人机实时通信，确保低延迟的图传与遥测体验。"
+      }
     },
     {
       id: 2,
@@ -37640,6 +37664,18 @@ const oM = [
       image: "images/projects/studybuddy.jpeg",
       tags: ["uniapp", "vue3", "typescript"],
       alt: "水利巡查助手小程序",
+      details: {
+        role: "前端开发",
+        period: "2024.01 - 2024.05",
+        overview: "面向水利一线巡查人员的轻量化移动工具，解决野外弱网环境下的数据采集难题，实现巡查轨迹、问题上报与法规查询的移动化闭环。",
+        features: [
+          "离线数据采集：支持在无网络环境下记录巡查点位、拍照取证、填写表单，联网后自动同步",
+          "轨迹记录与上传：后台持续采集 GPS 轨迹，巡查结束后一键上传至管理后台",
+          "异常工单流转：发现问题可现场创建工单，自动关联位置与照片，推送至相关责任人",
+          "法规速查库：内置水利相关法规条文，支持关键词搜索与离线浏览"
+        ],
+        techHighlights: "基于 UniApp + Vue3 + TypeScript 开发，一套代码编译至微信小程序与 H5，利用本地存储实现离线能力。"
+      }
     },
     {
       id: 3,
@@ -37649,6 +37685,18 @@ const oM = [
       image: "images/projects/vaporui.jpeg",
       tags: ["vue3", "typescript", "echarts"],
       alt: "县域智慧停车系统",
+      details: {
+        role: "前端开发",
+        period: "2022.11 - 2023.05",
+        overview: "面向县域城管部门的智慧停车管理平台，整合路内停车与停车场数据，提供车位监控、收入统计、反向寻车等功能，提升城市停车管理效率。",
+        features: [
+          "车位总览大屏：以 ECharts 可视化展示全县停车位使用率、周转率、收入等核心指标",
+          "视频引导系统：对接路内视频桩，实时展示车位占用状态，支持车牌识别与自动计费",
+          "反向寻车：车主输入车牌号即可定位车辆所在车位，规划最优取车路线",
+          "数据报表中心：支持按日/周/月维度生成停车运营报表，辅助管理决策"
+        ],
+        techHighlights: "Vue3 + TypeScript 构建前端，ECharts 实现丰富的数据可视化，WebSocket 推送实时车位状态变化。"
+      }
     },
     {
       id: 4,
@@ -37658,6 +37706,18 @@ const oM = [
       image: "images/projects/opentalk.jpeg",
       tags: ["vue3", "typescript", "sse", "rag"],
       alt: "RAG 智能文档问答系统",
+      details: {
+        role: "独立开发",
+        period: "2024.06 - 2024.09",
+        overview: "基于 RAG（检索增强生成）架构的智能问答系统，将企业文档构建为向量知识库，结合大语言模型实现精准问答，并通过引用溯源解决幻觉问题。",
+        features: [
+          "文档智能解析：支持 PDF、Word、Markdown 等格式的自动解析与分块，生成向量索引",
+          "精准问答交互：用户提问后系统检索相关文档片段，结合 LLM 生成精准回答",
+          "SSE 流式输出：采用 Server-Sent Events 实现逐字输出的打字机效果，提升交互体验",
+          "引用溯源：每个回答标注来源文档与具体段落，支持一键跳转查看原文"
+        ],
+        techHighlights: "Vue3 + TypeScript 前端，SSE 实现流式通信，前端侧集成向量检索与 Prompt 工程，确保回答质量与可溯源性。"
+      }
     },
   ],
   aM = {
@@ -37692,12 +37752,16 @@ class lM {
   constructor() {
     he(this, "domElements", {
       renderContainer: document.getElementById("work-render-container"),
+      modalOverlay: document.getElementById("project-modal-overlay"),
+      modalContent: document.getElementById("project-modal-content"),
+      modalClose: document.getElementById("project-modal-close"),
     });
     (this.experience = new ye()),
       (this.sounds = this.experience.sounds),
       (this.items = oM),
       (this.tags = aM),
-      this.renderItems();
+      this.renderItems(),
+      this.initModal();
   }
   renderItems() {
     this.items.forEach((e) => {
@@ -37716,7 +37780,9 @@ class lM {
                     <span>${e.description}</span>
                 </div>
                 <div class="work-item-button-container row">
-                    ${this.renderButtons(e)}
+                    <div id="work-item-detail-button-${e.id}" class="work-item-detail-button small-button center orange-hover" style="width: 100%; margin: 0;">
+                        查看详情
+                    </div>
                 </div>
                 ${e.bannerIcons ? this.renderBanner(e) : ""}
             </div>
@@ -37812,6 +37878,59 @@ class lM {
     for (let n = 0; n < e.length; n++) t += this.tags[e[n]];
     return t;
   }
+  initModal() {
+    this.domElements.modalClose.addEventListener("click", () => this.closeModal());
+    this.domElements.modalOverlay.addEventListener("click", (e) => {
+      if (e.target === this.domElements.modalOverlay) this.closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") this.closeModal();
+    });
+  }
+  openModal(e) {
+    const details = e.details;
+    if (!details) return;
+    const featuresHtml = details.features
+      .map((f) => {
+        const colonIdx = f.indexOf("：");
+        if (colonIdx > -1) {
+          return `<li><strong>${f.substring(0, colonIdx)}</strong>${f.substring(colonIdx)}</li>`;
+        }
+        return `<li>${f}</li>`;
+      })
+      .join("");
+    this.domElements.modalContent.innerHTML = `
+      <img class="project-modal-image" src="${e.image}" alt="${e.alt}" />
+      <div class="project-modal-body">
+        <div class="project-modal-header">
+          <h2 class="project-modal-title">${e.name}</h2>
+          <div class="project-modal-meta">
+            <div class="project-modal-meta-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span><strong>${details.role}</strong></span>
+            </div>
+            <div class="project-modal-meta-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>${details.period}</span>
+            </div>
+          </div>
+          <div class="project-modal-tags">${this.renderTags(e.tags)}</div>
+        </div>
+        <p class="project-modal-overview">${details.overview}</p>
+        <h3 class="project-modal-section-title">核心功能</h3>
+        <ul class="project-modal-features">${featuresHtml}</ul>
+        <div class="project-modal-tech">
+          <strong>技术亮点：</strong>${details.techHighlights}
+        </div>
+      </div>
+    `;
+    this.domElements.modalOverlay.classList.add("active");
+    document.body.style.overflow = "hidden";
+  }
+  closeModal() {
+    this.domElements.modalOverlay.classList.remove("active");
+    document.body.style.overflow = "";
+  }
   // addEventListenersToCard(e) {
   //   const t = document.getElementById("work-item-" + e.id);
   //   t.addEventListener("click", () => {
@@ -37844,6 +37963,10 @@ class lM {
   // }
   addEventListenersToCard(e) {
     const t = document.getElementById("work-item-" + e.id);
+    const img = t.querySelector(".work-item-image");
+    const contentContainer = t.querySelector(".work-item-content-container");
+    const detailButton = document.getElementById("work-item-detail-button-" + e.id);
+
     t.addEventListener("click", () => {
         if (
             t.classList.contains("work-inactive-item-container") &&
@@ -37857,19 +37980,17 @@ class lM {
         }
     });
 
-    if (e.liveview) {
-        document
-            .getElementById("work-item-orange-button-" + e.id)
-            .addEventListener("click", () => {
-                window.open(e.liveview, "_blank").focus();
-            });
-    } else if (e.twitter) {
-        document
-            .getElementById("work-item-orange-button-" + e.id)
-            .addEventListener("click", () => {
-                window.open(e.twitter, "_blank").focus();
-            });
-    }
+    const openDetail = (event) => {
+        event.stopPropagation();
+        if (!t.classList.contains("work-inactive-item-container")) {
+            this.openModal(e);
+            this.sounds.play("buttonClick");
+        }
+    };
+
+    if (img) img.addEventListener("click", openDetail);
+    if (contentContainer) contentContainer.addEventListener("click", openDetail);
+    if (detailButton) detailButton.addEventListener("click", openDetail);
 }
 
 }
