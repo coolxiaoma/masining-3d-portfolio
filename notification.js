@@ -403,6 +403,21 @@ class SiteNotification {
           },
         ],
       });
+      // this.show({
+      //   title: "友情链接",
+      //   message:
+      //     "欢迎访问我的友情链接",
+      //   type: "info",
+      //   duration: 5000,
+      //   links: [
+      //     { text: "浏览作品集", href: "#work-section" },
+      //     {
+      //       text: "技术博客",
+      //       href: "https://blog.csdn.net/m0_46165586",
+      //       target: "_blank",
+      //     },
+      //   ],
+      // });
     };
 
     const intro = document.getElementById("intro-container");

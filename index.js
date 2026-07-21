@@ -37719,6 +37719,27 @@ const oM = [
         techHighlights: "Vue3 + TypeScript 前端，SSE 实现流式通信，前端侧集成向量检索与 Prompt 工程，确保回答质量与可溯源性。"
       }
     },
+    {
+      id: 5,
+      name: "MaFreeTool 工具箱",
+      description:
+        "提供文本处理、图片编辑、数据转换、媒体处理等实用工具，开箱即用。",
+      image: "images/projects/MaFreeTool.png",
+      tags: ["React 19", "TypeScript", "Vite 6", "Tailwind CSS"],
+      alt: "开箱即用的工具集项目",
+      details: {
+        role: "独立开发",
+        period: "2026.07 - 2026.08",
+        overview: "提供文本处理、图片编辑、数据转换、媒体处理等实用工具，开箱即用。",
+        features: [
+          "文本处理：支持文本的在线翻译、代码高亮、文本格式化、JSON 格式化等工具",
+          "图片编辑：支持图片片格式转换、图片快速编辑、AI 图片检测等工具",
+          "数据工具：支持数据的表格格式转换、数学公式编辑、思维导图等工具",
+          "其它工具：支持显存计算器、图片转提示词、简历生成器等工具"
+        ],
+        techHighlights: "React 19 + TypeScript + Vite 6 + Tailwind CSS 构建，提供实用的工具集，开箱即用。"
+      }
+    },
   ],
   aM = {
     html: '<div class="work-item-tag" style="background: white; border: 1px solid #7C8594; color: #7C8594">HTML</div>',
