@@ -37679,23 +37679,24 @@ const oM = [
     },
     {
       id: 3,
-      name: "县域智慧停车",
-      description:
-        "面向县级城管局的静态交通管理平台，通过视频引导与实时数据可视化，实现停车位精细化管控与反向寻车。",
-      image: "images/projects/vaporui.jpeg",
-      tags: ["vue3", "typescript", "echarts"],
-      alt: "县域智慧停车系统",
+      name: "Ma Cesium Example",
+      description: "本地运行的 Cesium 案例展示与 Playground 平台（Vue 3 + Vite），支持侧栏选案例、Monaco 编辑源码、一键运行与重置，纯前端、无需后端。",
+      image: "images/projects/cesium-project.png",
+      tags: ["cesium", "vue3", "typescript", "vite", "monaco"],
+      alt: "Cesium 3D 地图案例平台",
       details: {
-        role: "前端开发",
-        period: "2022.11 - 2023.05",
-        overview: "面向县域城管部门的智慧停车管理平台，整合路内停车与停车场数据，提供车位监控、收入统计、反向寻车等功能，提升城市停车管理效率。",
+        role: "独立开发",
+        period: "2026.07 - 2026.08",
+        overview: "面向 Cesium 学习与业务效果验证的案例平台：左侧按分组浏览案例，右侧 Monaco 编辑 TypeScript，浏览器内即时编译执行并渲染到三维地球；案例以实际项目常见效果为主（点/面/3D 多边形、Billboard、雷达椭圆范围、相机飞入等）。",
         features: [
-          "车位总览大屏：以 ECharts 可视化展示全县停车位使用率、周转率、收入等核心指标",
-          "视频引导系统：对接路内视频桩，实时展示车位占用状态，支持车牌识别与自动计费",
-          "反向寻车：车主输入车牌号即可定位车辆所在车位，规划最优取车路线",
-          "数据报表中心：支持按日/周/月维度生成停车运营报表，辅助管理决策"
+          "案例注册表驱动侧栏与路由，按「入门 / Entity / 相机」分组展示",
+          "Monaco 在线编辑 TypeScript，支持查看源码、修改后即时运行（Ctrl/⌘ + Enter）",
+          "Sucrase 浏览器内转译 + 平台注入 Cesium，约定 setup(viewer) / destroy() 生命周期",
+          "支持重置原始源码、场景异常时「重建地球」销毁并重建 Viewer",
+          "案例贴近业务：雷达扫描范围、设备扫描方向 Billboard、3D 多边形等",
+          "纯静态前端，可选 Cesium Ion Token，未配置时回退 OpenStreetMap 影像"
         ],
-        techHighlights: "Vue3 + TypeScript 构建前端，ECharts 实现丰富的数据可视化，WebSocket 推送实时车位状态变化。"
+        techHighlights: "Vue 3 + TypeScript + Vite；Cesium 三维地球与 Entity API；Monaco Editor 本地离线编辑；Sucrase 前端转译执行 playground；vue-router 案例路由；vite-plugin-cesium 资源集成。"
       }
     },
     {
