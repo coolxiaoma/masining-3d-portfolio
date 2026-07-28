@@ -37484,23 +37484,14 @@ class sM {
 }
 class rM {
   constructor() {
-    he(this, "positionStyles", [
-      "transform: translateX(-410%) scale(0.9);",
-      "transform: translateX(-310%) scale(0.9); ",
-      "transform: translateX(-210%) scale(0.9);",
-      "transform: translateX(-110%) scale(0.9); ",
-      "transform: translateX(0%);",
-      "transform: translateX(110%) scale(0.9);",
-      "transform: translateX(210%) scale(0.9)",
-      "transform: translateX(310%) scale(0.9);",
-      "transform: translateX(410%) scale(0.9);",
-    ]);
     he(this, "domElements", {
       section: document.getElementById("work-section"),
       backButton: document.getElementById("work-back-button"),
       nextButton: document.getElementById("work-next-button"),
     });
-    he(this, "currentItemIndex", 2);
+    he(this, "maxItemIndex", 0);
+    he(this, "centerPositionIndex", 0);
+    he(this, "currentItemIndex", 0);
     he(this, "itemsAreMoving", !0);
     (this.experience = new ye()),
       (this.gestures = this.experience.gestures),
@@ -37508,6 +37499,9 @@ class rM {
       (this.sounds = this.experience.sounds),
       (this.scroll = this.experience.ui.scroll),
       (this.sizes = this.experience.sizes),
+      (this.maxItemIndex = this.render.items.length - 1),
+      (this.centerPositionIndex = this.maxItemIndex),
+      (this.currentItemIndex = Math.floor(this.render.items.length / 2)),
       this.addButtonEventListeners(),
       this.initSwipes(),
       this.updatePositions(!0),
@@ -37516,7 +37510,8 @@ class rM {
       this.sizes.on("landscape", () => this.onOrientationChange());
   }
   onOrientationChange() {
-    (this.currentItemIndex = 2), this.updatePositions();
+    (this.currentItemIndex = Math.floor(this.render.items.length / 2)),
+      this.updatePositions();
   }
   addButtonEventListeners() {
     this.domElements.backButton.addEventListener("click", () => {
@@ -37553,7 +37548,7 @@ class rM {
       (e == "right" ? this.moveForward() : this.moveBack());
   }
   moveBack() {
-    this.currentItemIndex != 4 &&
+    this.currentItemIndex != this.maxItemIndex &&
       !this.itemsAreMoving &&
       document
         .getElementById("work-item-0")
@@ -37579,16 +37574,17 @@ class rM {
   updatePositions(e = !1) {
     (!this.itemsAreMoving || e) &&
       (this.render.items.forEach((t) => {
-        const n = this.render.items.indexOf(t);
-        (document.getElementById("work-item-" + t.id).style =
-          this.positionStyles[n + this.currentItemIndex]),
-          n + this.currentItemIndex != 4
-            ? document
-                .getElementById("work-item-" + t.id)
-                .classList.add("work-inactive-item-container")
-            : document
-                .getElementById("work-item-" + t.id)
-                .classList.remove("work-inactive-item-container");
+        const n = this.render.items.indexOf(t),
+          i = n + this.currentItemIndex,
+          s = (i - this.centerPositionIndex) * 110,
+          r = i === this.centerPositionIndex,
+          a = document.getElementById("work-item-" + t.id);
+        (a.style.transform = `translateX(${s}%) scale(${r ? 1.05 : 0.9})`),
+          r
+            ? (a.classList.remove("work-inactive-item-container"),
+              a.classList.add("work-active-item-container"))
+            : (a.classList.remove("work-active-item-container"),
+              a.classList.add("work-inactive-item-container"));
       }),
       (this.itemsAreMoving = !0),
       P.delayedCall(0.5, () => (this.itemsAreMoving = !1)),
@@ -37600,7 +37596,7 @@ class rM {
           "work-disabled-navigation-button"
         ),
         this.experience.ui.hoverIcon.setupDefault())
-      : this.currentItemIndex == 4
+      : this.currentItemIndex == this.maxItemIndex
       ? (this.domElements.backButton.classList.add(
           "work-disabled-navigation-button"
         ),
@@ -37680,7 +37676,7 @@ const oM = [
     {
       id: 3,
       name: "Ma Cesium Example",
-      description: "本地运行的 Cesium 案例展示与 Playground 平台（Vue 3 + Vite），支持侧栏选案例、Monaco 编辑源码、一键运行与重置，纯前端、无需后端。",
+      description: "本地运行的 Cesium 案例展示，支持侧栏选案例、Monaco 编辑源码、一键运行与重置，纯前端、无需后端。",
       image: "images/projects/cesium-project.png",
       tags: ["cesium", "vue3", "typescript", "vite", "monaco"],
       alt: "Cesium 3D 地图案例平台",
@@ -37769,6 +37765,18 @@ const oM = [
     express:
       '<div class="work-item-tag" style="background: #333;">Express</div>',
     ui: '<div class="work-item-tag" style="background: #CA49F8;">UI 设计</div>',
+    cesium:
+      '<div class="work-item-tag" style="background: #2f69ff; color: white;">Cesium</div>',
+    vite:
+      '<div class="work-item-tag" style="background: #646cff; color: white;">Vite</div>',
+    monaco:
+      '<div class="work-item-tag" style="background: #007acc; color: white;">Monaco</div>',
+    "react 19":
+      '<div class="work-item-tag" style="background: #21BAEB;">React 19</div>',
+    "vite 6":
+      '<div class="work-item-tag" style="background: #646cff; color: white;">Vite 6</div>',
+    "tailwind css":
+      '<div class="work-item-tag" style="background: #06b6d4; color: white;">Tailwind CSS</div>',
   };
 class lM {
   constructor() {
@@ -37777,7 +37785,13 @@ class lM {
       modalOverlay: document.getElementById("project-modal-overlay"),
       modalContent: document.getElementById("project-modal-content"),
       modalClose: document.getElementById("project-modal-close"),
+      imagePreviewOverlay: document.getElementById(
+        "project-image-preview-overlay"
+      ),
+      imagePreviewImage: document.getElementById("project-image-preview-image"),
+      imagePreviewClose: document.getElementById("project-image-preview-close"),
     });
+    he(this, "imagePreviewOpen", !1);
     (this.experience = new ye()),
       (this.sounds = this.experience.sounds),
       (this.items = oM),
@@ -37897,7 +37911,14 @@ class lM {
 
   renderTags(e) {
     let t = "";
-    for (let n = 0; n < e.length; n++) t += this.tags[e[n]];
+    for (let n = 0; n < e.length; n++) {
+      const rawTag = e[n];
+      const normalizedTag = String(rawTag).trim().toLowerCase();
+      const renderedTag = this.tags[rawTag] || this.tags[normalizedTag];
+      t +=
+        renderedTag ||
+        `<div class="work-item-tag" style="background: white; border: 1px solid #7C8594; color: #7C8594">${rawTag}</div>`;
+    }
     return t;
   }
   initModal() {
@@ -37905,9 +37926,31 @@ class lM {
     this.domElements.modalOverlay.addEventListener("click", (e) => {
       if (e.target === this.domElements.modalOverlay) this.closeModal();
     });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") this.closeModal();
+    this.domElements.imagePreviewClose.addEventListener("click", () =>
+      this.closeImagePreview()
+    );
+    this.domElements.imagePreviewOverlay.addEventListener("click", (e) => {
+      if (e.target === this.domElements.imagePreviewOverlay)
+        this.closeImagePreview();
     });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      this.imagePreviewOpen
+        ? this.closeImagePreview()
+        : this.closeModal();
+    });
+  }
+  openImagePreview(e, t) {
+    (this.domElements.imagePreviewImage.src = e),
+      (this.domElements.imagePreviewImage.alt = t || ""),
+      this.domElements.imagePreviewOverlay.classList.add("active"),
+      this.domElements.imagePreviewOverlay.setAttribute("aria-hidden", "false"),
+      (this.imagePreviewOpen = !0);
+  }
+  closeImagePreview() {
+    this.domElements.imagePreviewOverlay.classList.remove("active"),
+      this.domElements.imagePreviewOverlay.setAttribute("aria-hidden", "true"),
+      (this.imagePreviewOpen = !1);
   }
   openModal(e) {
     const details = e.details;
@@ -37922,7 +37965,9 @@ class lM {
       })
       .join("");
     this.domElements.modalContent.innerHTML = `
-      <img class="project-modal-image" src="${e.image}" alt="${e.alt}" />
+      <div class="project-modal-image-wrap" role="button" tabindex="0" aria-label="点击预览大图">
+        <img class="project-modal-image" src="${e.image}" alt="${e.alt}" />
+      </div>
       <div class="project-modal-body">
         <div class="project-modal-header">
           <h2 class="project-modal-title">${e.name}</h2>
@@ -37946,10 +37991,21 @@ class lM {
         </div>
       </div>
     `;
+    const imageWrap = this.domElements.modalContent.querySelector(
+      ".project-modal-image-wrap"
+    );
+    imageWrap.addEventListener("click", () =>
+      this.openImagePreview(e.image, e.alt)
+    );
+    imageWrap.addEventListener("keydown", (t) => {
+      (t.key === "Enter" || t.key === " ") &&
+        (t.preventDefault(), this.openImagePreview(e.image, e.alt));
+    });
     this.domElements.modalOverlay.classList.add("active");
     document.body.style.overflow = "hidden";
   }
   closeModal() {
+    this.closeImagePreview();
     this.domElements.modalOverlay.classList.remove("active");
     document.body.style.overflow = "";
   }

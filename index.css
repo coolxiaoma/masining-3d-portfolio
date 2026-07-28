@@ -468,10 +468,18 @@
 }
 
 .work-item-container-transition {
-    transition: transform .4s ease-in-out, opacity .35s ease-in-out, filter .35s ease-in-out
+    transition: transform .4s ease-in-out, opacity .35s ease-in-out, filter .35s ease-in-out, box-shadow .35s ease-in-out
+}
+
+.work-active-item-container {
+    z-index: 2;
+    opacity: 1 !important;
+    filter: none !important;
+    box-shadow: 0 16px 48px rgba(9, 20, 52, .18)
 }
 
 .work-inactive-item-container {
+    z-index: 1;
     opacity: .7 !important;
     filter: grayscale(.5) !important;
     cursor: pointer
@@ -1353,11 +1361,101 @@ section {
     padding: 0;
 }
 
+.project-modal-image-wrap {
+    position: relative;
+    cursor: zoom-in;
+    overflow: hidden;
+}
+
+.project-modal-image-wrap::after {
+    content: "点击预览";
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(9, 20, 52, 0.72);
+    color: #fff;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+}
+
+.project-modal-image-wrap:hover::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 .project-modal-image {
     width: 100%;
     height: 280px;
     object-fit: cover;
     display: block;
+    transition: transform 0.35s ease;
+}
+
+.project-modal-image-wrap:hover .project-modal-image {
+    transform: scale(1.03);
+}
+
+.project-image-preview-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: rgba(9, 20, 52, 0.92);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    backdrop-filter: blur(8px);
+}
+
+.project-image-preview-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.project-image-preview-image {
+    max-width: min(96vw, 1200px);
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    transform: scale(0.94);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.project-image-preview-overlay.active .project-image-preview-image {
+    transform: scale(1);
+}
+
+.project-image-preview-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.project-image-preview-close:hover {
+    background: #ff923e;
+    transform: rotate(90deg);
 }
 
 .project-modal-body {
