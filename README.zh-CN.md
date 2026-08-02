@@ -2,7 +2,7 @@
   <b>简体中文</b> | <a href="./README.md">English</a>
 </p>
 
-# 马思宁 3D 作品集
+# 小马 3D 作品集
 
 基于 **Three.js** 与 **GSAP ScrollTrigger** 构建的沉浸式 **3D 滚动交互个人作品集**。通过 WebGL 场景与流畅的滚动动画，展示技能、项目与联系方式。
 
@@ -105,7 +105,7 @@ python -m http.server 8080
 
 ## 作者
 
-**马思宁** — 前端工程师 · 杭州
+**小马** — 前端工程师 · 杭州
 
 - **邮箱：** [598138645@qq.com](mailto:598138645@qq.com)
 - **博客：** [CSDN](https://blog.csdn.net/m0_46165586)

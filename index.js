@@ -37547,20 +37547,20 @@ class rM {
     this.isCurrentSwipeElement &&
       (e == "right" ? this.moveForward() : this.moveBack());
   }
+  canMove() {
+    const e = this.render.items[0];
+    if (!e || this.itemsAreMoving) return !1;
+    const t = document.getElementById("work-item-" + e.id);
+    return !!(t && t.classList.contains("work-item-container-transition"));
+  }
   moveBack() {
     this.currentItemIndex != this.maxItemIndex &&
-      !this.itemsAreMoving &&
-      document
-        .getElementById("work-item-0")
-        .classList.contains("work-item-container-transition") &&
+      this.canMove() &&
       (this.currentItemIndex++, this.updatePositions());
   }
   moveForward() {
     this.currentItemIndex != 0 &&
-      !this.itemsAreMoving &&
-      document
-        .getElementById("work-item-0")
-        .classList.contains("work-item-container-transition") &&
+      this.canMove() &&
       (this.currentItemIndex--, this.updatePositions());
   }
   onArrowClick() {
@@ -37612,74 +37612,12 @@ class rM {
 const oM = [
     {
       id: 0,
-      name: "智慧水利平台",
-      description:
-        "覆盖 PC 与移动端的智慧水利平台，支持数据管理、水利一张图可视化及 LLM 水利知识对话，实现多端协同与智能查询。",
-      image: "images/projects/theiqic.jpeg",
-      tags: ["vue3", "typescript", "sse", "leaflet"],
-      alt: "智慧水利平台",
-      details: {
-        role: "前端负责人",
-        period: "2023.06 - 2024.03",
-        overview: "面向省市县三级水利部门的综合管理平台，整合水利数据资源，提供一张图可视化、数据管理、智能问答等核心能力，助力水利数字化转型。",
-        features: [
-          "水利一张图：基于 Leaflet 实现多源数据叠加，支持流域、水系、站点等要素的分层展示与交互查询",
-          "数据管理中心：覆盖水文、水质、雨情等 10+ 类数据的 CRUD 与导入导出，支持多维度筛选与报表生成",
-          "LLM 智能问答：集成大语言模型，通过 SSE 流式输出实现水利知识库的精准问答与溯源引用",
-          "多端适配：PC 端与移动端采用响应式架构，核心功能全端覆盖"
-        ],
-        techHighlights: "采用 Vue3 + TypeScript 构建，Leaflet 处理地图可视化，SSE 实现流式对话，自研组件库保障多端一致性。"
-      }
-    },
-    {
-      id: 1,
-      name: "全域幸福河湖",
-      description:
-        "集成无人机实时监控与地理空间分析的平台，实现航线飞行、自动巡检、状态监控端到端闭环管理。",
-      image: "images/projects/krushigram.png",
-      tags: ["vue3", "typescript", "leaflet", "websocket"],
-      alt: "全域幸福河湖平台",
-      details: {
-        role: "前端核心开发",
-        period: "2023.09 - 2024.06",
-        overview: "面向河湖管理的无人机巡检平台，集成航线规划、实时图传、AI 识别与巡检报告生成，实现河湖巡检的全流程数字化管理。",
-        features: [
-          "航线规划与管理：在地图上可视化绘制巡检航线，支持航点编辑、高度设置与航线复用",
-          "实时监控面板：通过 WebSocket 接收无人机遥测数据，实时展示飞行状态、位置与视频流",
-          "AI 智能识别：对接后端 AI 模型，自动识别河道漂浮物、违规建筑等异常并生成工单",
-          "巡检报告自动生成：基于巡检数据自动汇总生成结构化报告，支持导出与归档"
-        ],
-        techHighlights: "Vue3 + TypeScript 为基座，Leaflet 处理地理空间数据，WebSocket 实现无人机实时通信，确保低延迟的图传与遥测体验。"
-      }
-    },
-    {
-      id: 2,
-      name: "水利巡查助手",
-      description:
-        "水利一线巡查轻量化小程序，支持离线采数、轨迹上传、异常工单及法规速查，打通现场与后台数据闭环。",
-      image: "images/projects/studybuddy.jpeg",
-      tags: ["uniapp", "vue3", "typescript"],
-      alt: "水利巡查助手小程序",
-      details: {
-        role: "前端开发",
-        period: "2024.01 - 2024.05",
-        overview: "面向水利一线巡查人员的轻量化移动工具，解决野外弱网环境下的数据采集难题，实现巡查轨迹、问题上报与法规查询的移动化闭环。",
-        features: [
-          "离线数据采集：支持在无网络环境下记录巡查点位、拍照取证、填写表单，联网后自动同步",
-          "轨迹记录与上传：后台持续采集 GPS 轨迹，巡查结束后一键上传至管理后台",
-          "异常工单流转：发现问题可现场创建工单，自动关联位置与照片，推送至相关责任人",
-          "法规速查库：内置水利相关法规条文，支持关键词搜索与离线浏览"
-        ],
-        techHighlights: "基于 UniApp + Vue3 + TypeScript 开发，一套代码编译至微信小程序与 H5，利用本地存储实现离线能力。"
-      }
-    },
-    {
-      id: 3,
       name: "Ma Cesium Example",
       description: "本地运行的 Cesium 案例展示，支持侧栏选案例、Monaco 编辑源码、一键运行与重置，纯前端、无需后端。",
       image: "images/projects/cesium-project.png",
       tags: ["cesium", "vue3", "typescript", "vite", "monaco"],
       alt: "Cesium 3D 地图案例平台",
+      link: "https://github.com/coolxiaoma/Ma-Cesium-Example",
       details: {
         role: "独立开发",
         period: "2026.07 - 2026.08",
@@ -37696,34 +37634,37 @@ const oM = [
       }
     },
     {
-      id: 4,
-      name: "RAG 智能文档问答",
-      description:
-        "基于 RAG 架构的本地知识库精准问答系统，SSE 流式输出与引用溯源交互，有效解决大模型幻觉问题。",
-      image: "images/projects/opentalk.jpeg",
-      tags: ["vue3", "typescript", "sse", "rag"],
-      alt: "RAG 智能文档问答系统",
+      id: 1,
+      name: "个人展示平台",
+      description: "基于 React 的个人作品与介绍站点，以 GSAP 滚动叙事与现代前端技术栈呈现项目、技能与经历，兼顾作品展示与技术练习。",
+      image: "images/projects/personal-website.png",
+      tags: ["react", "typescript", "vite", "Tailwind CSS", "GSAP"],
+      alt: "小马个人展示平台",
+      link: "https://github.com/coolxiaoma/personal-website",
       details: {
         role: "独立开发",
-        period: "2024.06 - 2024.09",
-        overview: "基于 RAG（检索增强生成）架构的智能问答系统，将企业文档构建为向量知识库，结合大语言模型实现精准问答，并通过引用溯源解决幻觉问题。",
+        period: "2025.12 - 2026.02",
+        overview: "前端技术迭代快，却缺少完整展示项目、技能与经验的平台。选用许久未碰的 React，结合 Vite、TypeScript、React Router、Tailwind CSS、Zustand、shadcn/ui、GSAP 等技术，亲手搭建个人展示站——既是作品本身，也是技术练习场。",
         features: [
-          "文档智能解析：支持 PDF、Word、Markdown 等格式的自动解析与分块，生成向量索引",
-          "精准问答交互：用户提问后系统检索相关文档片段，结合 LLM 生成精准回答",
-          "SSE 流式输出：采用 Server-Sent Events 实现逐字输出的打字机效果，提升交互体验",
-          "引用溯源：每个回答标注来源文档与具体段落，支持一键跳转查看原文"
+          "欢迎动效：首次进入播放 Lottie 欢迎动画，状态由 Zustand 管理，避免重复打扰",
+          "滚动叙事：GSAP + ScrollTrigger 驱动分区入场与滚动动画，强化浏览节奏",
+          "主题切换：支持亮色 / 暗色模式（默认暗色），适配不同浏览偏好",
+          "视觉分区：Canvas 星空背景、Lottie 插画等元素，丰富个人介绍沉浸感",
+          "路由懒加载：React Router 按需加载页面，降低首屏体积",
+          "组件体系：基于 shadcn/ui（Radix）与 Tailwind CSS 搭建可复用 UI"
         ],
-        techHighlights: "Vue3 + TypeScript 前端，SSE 实现流式通信，前端侧集成向量检索与 Prompt 工程，确保回答质量与可溯源性。"
+        "techHighlights": "React 19 + TypeScript + Vite 7 构建，GSAP / Lottie 驱动动效，Zustand 轻量状态管理，Tailwind CSS 4 与 shadcn/ui 统一视觉与交互体验。"
       }
     },
     {
-      id: 5,
+      id: 2,
       name: "MaFreeTool 工具箱",
       description:
         "提供文本处理、图片编辑、数据转换、媒体处理等实用工具，开箱即用。",
       image: "images/projects/MaFreeTool.png",
       tags: ["React 19", "TypeScript", "Vite 6", "Tailwind CSS"],
       alt: "开箱即用的工具集项目",
+      link: "https://github.com/coolxiaoma/MaFreeTool",
       details: {
         role: "独立开发",
         period: "2026.07 - 2026.08",
@@ -37777,6 +37718,8 @@ const oM = [
       '<div class="work-item-tag" style="background: #646cff; color: white;">Vite 6</div>',
     "tailwind css":
       '<div class="work-item-tag" style="background: #06b6d4; color: white;">Tailwind CSS</div>',
+    gsap:
+      '<div class="work-item-tag" style="background:rgb(16, 133, 151); color: white;">GSAP</div>',
   };
 class lM {
   constructor() {
@@ -37964,6 +37907,18 @@ class lM {
         return `<li>${f}</li>`;
       })
       .join("");
+    const linkHtml = e.link
+      ? `
+        <a class="project-modal-link" href="${e.link}" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+          <span>查看项目仓库</span>
+        </a>
+      `
+      : "";
     this.domElements.modalContent.innerHTML = `
       <div class="project-modal-image-wrap" role="button" tabindex="0" aria-label="点击预览大图">
         <img class="project-modal-image" src="${e.image}" alt="${e.alt}" />
@@ -37989,6 +37944,7 @@ class lM {
         <div class="project-modal-tech">
           <strong>技术亮点：</strong>${details.techHighlights}
         </div>
+        ${linkHtml}
       </div>
     `;
     const imageWrap = this.domElements.modalContent.querySelector(
@@ -38046,14 +38002,14 @@ class lM {
     const detailButton = document.getElementById("work-item-detail-button-" + e.id);
 
     t.addEventListener("click", () => {
+        const cards = this.experience.ui.work.cards;
+        const itemIndex = this.items.indexOf(e);
         if (
             t.classList.contains("work-inactive-item-container") &&
-            document
-                .getElementById("work-item-0")
-                .classList.contains("work-item-container-transition")
+            cards.canMove()
         ) {
-            this.experience.ui.work.cards.currentItemIndex = -e.id + 4;
-            this.experience.ui.work.cards.updatePositions();
+            cards.currentItemIndex = cards.maxItemIndex - itemIndex;
+            cards.updatePositions();
             this.sounds.play("buttonClick");
         }
     });
@@ -39783,97 +39739,57 @@ class bM {
             }),
         }),
         new Ln({
-          element: this.domElements.cards[2],
+          element:
+            this.domElements.cards[
+              Math.min(2, Math.max(0, this.domElements.cards.length - 1))
+            ],
           direction: "down",
           f: () => {
-            P.to(this.domElements.cards[0], {
-              y: 0,
-              opacity: 1,
-              duration: 0.85,
-            }),
-              P.to(this.domElements.cards[1], {
+            const cards = this.domElements.cards;
+            const lastIndex = cards.length - 1;
+            cards.forEach((card, index) => {
+              const distance = Math.abs(index - Math.floor(cards.length / 2));
+              const options = {
                 y: 0,
                 opacity: 1,
-                duration: 0.75,
-              }),
-              P.to(this.domElements.cards[2], {
-                y: 0,
-                opacity: 1,
-                duration: 0.65,
-              }),
-              P.to(this.domElements.cards[3], {
-                y: 0,
-                opacity: 1,
-                duration: 0.75,
-              }),
-              P.to(this.domElements.cards[4], {
-                y: 0,
-                opacity: 1,
-                duration: 0.85,
-                onComplete: () => {
+                duration: 0.65 + distance * 0.1,
+              };
+              if (index === lastIndex) {
+                options.onComplete = () => {
                   P.delayedCall(0.2, () => {
                     this.addTransitionClass(!0), (this.played = !0);
                   });
-                },
-              });
+                };
+              }
+              P.to(card, options);
+            });
           },
           setup: () => {
             this.addTransitionClass(!1),
-              P.to(this.domElements.cards[0], {
-                y: 100,
-                opacity: 0,
-                duration: 0,
-              }),
-              P.to(this.domElements.cards[1], {
-                y: 100,
-                opacity: 0,
-                duration: 0,
-              }),
-              P.to(this.domElements.cards[2], {
-                y: 100,
-                opacity: 0,
-                duration: 0,
-              }),
-              P.to(this.domElements.cards[3], {
-                y: 100,
-                opacity: 0,
-                duration: 0,
-              }),
-              P.to(this.domElements.cards[4], {
-                y: 100,
-                opacity: 0,
-                duration: 0,
+              this.domElements.cards.forEach((card) => {
+                P.to(card, {
+                  y: 100,
+                  opacity: 0,
+                  duration: 0,
+                });
               });
           },
           reset: () => {
-            P.to(this.domElements.cards[0], {
-              y: 0,
-              opacity: 1,
-              duration: 0,
-            }),
-              P.to(this.domElements.cards[1], {
+            const cards = this.domElements.cards;
+            const lastIndex = cards.length - 1;
+            cards.forEach((card, index) => {
+              const options = {
                 y: 0,
                 opacity: 1,
                 duration: 0,
-              }),
-              P.to(this.domElements.cards[2], {
-                y: 0,
-                opacity: 1,
-                duration: 0,
-              }),
-              P.to(this.domElements.cards[3], {
-                y: 0,
-                opacity: 1,
-                duration: 0,
-              }),
-              P.to(this.domElements.cards[4], {
-                y: 0,
-                opacity: 1,
-                duration: 0,
-                onComplete: () => {
+              };
+              if (index === lastIndex) {
+                options.onComplete = () => {
                   this.addTransitionClass(!0), (this.played = !0);
-                },
-              });
+                };
+              }
+              P.to(card, options);
+            });
           },
         }),
       ]);

@@ -391,7 +391,7 @@ class SiteNotification {
       this.show({
         title: "你好，欢迎来访 👋",
         message:
-          "我是马思宁，专注 Vue3/TypeScript 与可视化体验。欢迎浏览作品集或通过联系方式与我沟通。",
+          "我是小马，专注 Vue3/TypeScript 与可视化体验。欢迎浏览作品集或通过联系方式与我沟通。",
         type: "info",
         duration: 5000,
         links: [

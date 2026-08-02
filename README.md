@@ -105,7 +105,7 @@ This project is based on the [3D Animated Portfolio](https://github.com/Yashchau
 
 ## Author
 
-**Masining (马思宁)** — Frontend Engineer · Hangzhou
+**Masining (小马)** — Frontend Engineer · Hangzhou
 
 - **Email:** [598138645@qq.com](mailto:598138645@qq.com)
 - **Blog:** [CSDN](https://blog.csdn.net/m0_46165586)
