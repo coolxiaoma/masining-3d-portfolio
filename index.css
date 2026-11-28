@@ -1636,3 +1636,104 @@ section {
         gap: 8px;
     }
 }
+/* ===== PORTFOLIO COLOR THEME ===== */
+
+:root {
+  --portfolio-bg: #F5F3EE;
+  --portfolio-purple: #5B3ED9;
+  --portfolio-dark: #292536;
+  --portfolio-text: #292536;
+  --portfolio-muted: #777482;
+}
+
+/* Main background */
+html,
+body {
+  background: #F5F3EE !important;
+  color: #292536 !important;
+}
+
+/* Main sections */
+#landing-page,
+#landing-page-section,
+#about-section,
+#work-background,
+#transition-push {
+  background-color: #F5F3EE !important;
+}
+
+/* Purple accent */
+.about-header,
+.about-text {
+  color: #5B3ED9 !important;
+}
+
+/* SVG text */
+.about-header,
+.about-text {
+  fill: #5B3ED9 !important;
+}
+
+/* Lines */
+.about-box-line,
+.about-up-animation-line,
+.about-down-animation-line {
+  stroke: #5B3ED9 !important;
+}
+
+/* Skill bars */
+.about-skill-bar {
+  background: linear-gradient(
+    90deg,
+    #9B8AF0,
+    #5B3ED9
+  ) !important;
+}
+
+/* Skill bar background */
+.about-skill-bar-container {
+  background: #E6E0FA !important;
+}
+
+/* Portfolio cards */
+.work-item-container {
+  background: #FFFFFF !important;
+  border: 1px solid #E6E0FA !important;
+  box-shadow: 0 15px 40px rgba(91, 62, 217, 0.08);
+}
+
+/* Main headline */
+.landing-headline {
+  fill: #292536 !important;
+}
+
+/* Subtitle */
+.landing-subheading {
+  fill: #777482 !important;
+}
+
+/* Scroll indicator */
+.scroll-border-container {
+  border-color: #5B3ED9 !important;
+}
+
+.scroll-wheel {
+  background: #5B3ED9 !important;
+}
+
+/* Hover color */
+.orange-hover:hover,
+.menu-item:hover {
+  color: #5B3ED9 !important;
+}
+
+/* Selection */
+::selection {
+  background: #5B3ED9;
+  color: #FFFFFF;
+}
+
+/* Smooth background */
+body {
+  transition: background-color 0.5s ease;
+}
